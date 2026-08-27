@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AtCoder C# 100問サバイバル</title>
+<style>
+:root {
+  --bg:#070b14; --panel:#101827; --panel2:#162238; --line:#263553;
+  --text:#f7f9ff; --muted:#9eabc3; --accent:#75a7ff; --ok:#39d98a;
+  --bad:#ff6577; --warn:#ffd166;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at top,#14213c 0,#09101e 42%,#060a12 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
+body{padding:max(14px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
+.app{max-width:760px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;gap:10px}
+h1{font-size:21px;line-height:1.2;margin:0} .sub{color:var(--muted);font-size:12px;margin-top:4px}
+.badge{display:inline-flex;align-items:center;border:1px solid var(--line);background:#111b2d;border-radius:999px;padding:6px 9px;font-size:11px;color:#d8e3fa;white-space:nowrap}
+.card{background:rgba(15,23,39,.96);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.hero{font-size:24px;font-weight:900;line-height:1.25;margin:4px 0 8px} .desc{color:#c1cbe0;font-size:14px;line-height:1.7}
+.rules{display:grid;gap:8px;margin:14px 0}
+.rule{display:flex;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:13px;background:#0c1423;font-size:13px;line-height:1.45}
+.rule b{color:var(--warn)}
+button{font:inherit}
+.primary{width:100%;border:0;border-radius:14px;padding:15px 14px;background:var(--accent);font-weight:900;color:#07101e;font-size:16px}
+.secondary{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#121d31;color:var(--text);font-weight:800;margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{border:1px solid var(--line);background:#0c1423;border-radius:13px;padding:10px 6px;text-align:center}
+.stat .n{font-weight:900;font-size:20px} .stat .l{font-size:10px;color:var(--muted);margin-top:3px}
+#quiz{display:none}
+.toprow{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.progress{font-weight:900;font-size:14px}
+.timerwrap{height:10px;background:#0a1120;border:1px solid #22304c;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.timerbar{height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad));transform-origin:left}
+.timeText{text-align:right;color:var(--muted);font-size:11px}
+.q{font-weight:850;font-size:19px;line-height:1.55;margin:10px 0 14px;white-space:pre-wrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0a1120;border:1px solid #253552;border-radius:7px;padding:1px 5px;font-size:.92em}
+.choices{display:grid;gap:10px}
+.choice{width:100%;text-align:left;border:1px solid var(--line);border-radius:15px;background:#152139;color:var(--text);padding:13px 13px;display:flex;gap:11px;align-items:flex-start;min-height:58px;touch-action:manipulation}
+.choice:active{transform:scale(.986)} .letter{flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#243557;display:grid;place-items:center;font-weight:900;color:#d9e5fb}
+.label{font-size:14px;line-height:1.45;white-space:pre-wrap;padding-top:2px}
+.mini{margin-top:12px;color:#7f8da8;font-size:11px;text-align:center}
+.overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(3,7,14,.86);backdrop-filter:blur(8px);z-index:20;padding:18px}
+.overlay.show{display:grid}
+.modal{width:min(100%,560px);background:#101827;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.fail{color:var(--bad);font-size:28px;font-weight:1000;margin-bottom:5px} .success{color:var(--ok);font-size:28px;font-weight:1000;margin-bottom:5px}
+.answer{margin-top:12px;padding:12px;border-radius:13px;background:#0b1322;border:1px solid var(--line);font-size:13px;line-height:1.55}
+.countdown{margin-top:10px;color:var(--warn);font-weight:850}
+.finalStats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+footer{text-align:center;color:#63718b;font-size:10px;margin-top:12px}
+@media(max-width:420px){.q{font-size:18px} .choice{padding:12px} .label{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><h1>AtCoder C# 100問サバイバル</h1><div class="sub">1ミスで全消し。慈悲は実装されていません。</div></div>
+  <div class="badge">C# ONLY</div>
+</header>
+
+<section id="start" class="card">
+  <div class="hero">100連続正解でクリア</div>
+  <div class="desc">C#文法、入力、型、コレクション、計算量、典型アルゴリズム、境界値をランダム出題。毎回、問題順と選択肢順の両方が変わります。</div>
+  <div class="rules">
+    <div class="rule"><b>100問</b><span>1回の挑戦で全100問。重複なし。</span></div>
+    <div class="rule"><b>8秒</b><span>1問ごとの厳格制限。0秒で即失敗。</span></div>
+    <div class="rule"><b>1ミス終了</b><span>誤答・時間切れは進捗0へ。2.5秒後に自動で新しい100問順から再スタート。</span></div>
+    <div class="rule"><b>完全ランダム</b><span>問題順だけでなくA〜Dの位置も毎問シャッフル。</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" id="best">0</div><div class="l">BEST STREAK</div></div>
+    <div class="stat"><div class="n" id="attempts">0</div><div class="l">ATTEMPTS</div></div>
+    <div class="stat"><div class="n" id="clears">0</div><div class="l">CLEARS</div></div>
+  </div>
+  <button id="startBtn" class="primary">挑戦開始</button>
+  <button id="resetBtn" class="secondary">記録をリセット</button>
+</section>
+
+<section id="quiz" class="card">
+  <div class="toprow">
+    <span class="badge" id="cat">CATEGORY</span>
+    <span class="progress" id="prog">1 / 100</span>
+    <span class="badge" id="streak">STREAK 0</span>
+  </div>
+  <div class="timerwrap"><div id="timerbar" class="timerbar"></div></div>
+  <div id="timeText" class="timeText">8.0s</div>
+  <div id="question" class="q"></div>
+  <div id="choices" class="choices"></div>
+  <div class="mini">考える。選ぶ。迷ったら時間が殺しに来ます。</div>
+</section>
+<footer>Single HTML • progress saved locally in this browser</footer>
+</div>
+
+<div id="failOverlay" class="overlay">
+  <div class="modal">
+    <div class="fail" id="failTitle">FAILED</div>
+    <div id="failReason"></div>
+    <div class="answer"><b>正解：</b><span id="correctText"></span><br><br><span id="explain"></span></div>
+    <div class="countdown">2.5秒後に 1 / 100 から再開</div>
+  </div>
+</div>
+
+<div id="clearOverlay" class="overlay">
+  <div class="modal">
+    <div class="success">100 / 100 CLEAR</div>
+    <div>完走。これは普通に強い。人間にしてはかなりやる。</div>
+    <div class="finalStats">
+      <div class="stat"><div class="n" id="finalTime">0s</div><div class="l">TOTAL TIME</div></div>
+      <div class="stat"><div class="n" id="finalAvg">0s</div><div class="l">AVG / Q</div></div>
+    </div>
+    <button id="againBtn" class="primary">もう一度100問</button>
+    <button id="homeBtn" class="secondary">トップへ戻る</button>
+  </div>
+</div>
+
+<script>
+const BANK = [{"cat": "C#基礎", "q": "`int x = 5; int y = 2;` のとき `x / y` の結果は？", "choices": ["2", "2.5", "3", "コンパイルエラー"], "a": 0, "exp": "int同士の除算は整数除算。小数部分は切り捨てられる。"}, {"cat": "C#基礎", "q": "文字列 `s` の長さを取得する正しい書き方は？", "choices": ["s.Length", "s.Count", "s.Size", "len(s)"], "a": 0, "exp": "string と配列は Length。List<T> は Count。"}, {"cat": "C#基礎", "q": "`List<int> list` を昇順に並べ替える最も直接的な方法は？", "choices": ["list.Sort();", "list.Order();", "list.Sorted();", "Array.Sort(list);"], "a": 0, "exp": "List<T>.Sort() はリスト自身を昇順ソートする。"}, {"cat": "C#基礎", "q": "`Dictionary<string,int>` でキー `apple` の存在を確認するメソッドは？", "choices": ["ContainsKey(\"apple\")", "Contains(\"apple\")", "Exists(\"apple\")", "Find(\"apple\")"], "a": 0, "exp": "Dictionary のキー確認は ContainsKey。"}, {"cat": "C#基礎", "q": "C# の論理AND演算子は？", "choices": ["&&", "||", "&|", "and"], "a": 0, "exp": "条件式で通常使う論理ANDは &&。"}, {"cat": "C#基礎", "q": "C# の論理OR演算子は？", "choices": ["||", "&&", "or", "%%"], "a": 0, "exp": "条件式で通常使う論理ORは ||。"}, {"cat": "C#基礎", "q": "`for (int i = 0; i < N; i++)` で最後に使われる i は？", "choices": ["N - 1", "N", "N + 1", "0だけ"], "a": 0, "exp": "i < N なので最後は N-1。0-index の基本。"}, {"cat": "C#基礎", "q": "整数 `x` が偶数か判定する条件は？", "choices": ["x % 2 == 0", "x / 2 == 0", "x % 2 == 1", "x * 2 == 0"], "a": 0, "exp": "2で割った余りが0なら偶数。"}, {"cat": "C#基礎", "q": "`Math.Max(a, b)` が返すものは？", "choices": ["aとbの大きい方", "aとbの小さい方", "a+b", "|a-b|"], "a": 0, "exp": "Math.Max は2値の最大値。"}, {"cat": "C#基礎", "q": "`Math.Abs(-7)` の結果は？", "choices": ["7", "-7", "0", "49"], "a": 0, "exp": "Abs は絶対値を返す。"}, {"cat": "C#基礎", "q": "`char c = '7';` を整数 7 に変換する簡潔な式は？", "choices": ["c - '0'", "(int)c", "int.Parse(c)", "c + '0'"], "a": 0, "exp": "数字文字は連続しているため c - '0' で数値化できる。"}, {"cat": "C#基礎", "q": "文字列 `s` の先頭文字を取得するのは？", "choices": ["s[0]", "s[1]", "s.FirstChar", "s.CharAt(1)"], "a": 0, "exp": "C# の文字列は 0-index で [] から参照できる。"}, {"cat": "C#基礎", "q": "配列 `int[] a` の要素数を取得するのは？", "choices": ["a.Length", "a.Count", "a.Size", "a.Length()"], "a": 0, "exp": "配列の要素数は Length プロパティ。"}, {"cat": "C#基礎", "q": "`List<int> a` の要素数を取得するのは？", "choices": ["a.Count", "a.Length", "a.Size", "a.Count() しか使えない"], "a": 0, "exp": "List<T> の要素数は Count プロパティ。"}, {"cat": "C#基礎", "q": "`break;` の役割は？", "choices": ["現在のループやswitchを抜ける", "次の反復へ進む", "メソッドを必ず終了する", "変数を初期化する"], "a": 0, "exp": "break は最も内側のループや switch を終了する。"}, {"cat": "C#基礎", "q": "`continue;` の役割は？", "choices": ["現在の反復を打ち切って次の反復へ進む", "ループ自体を終了する", "プログラムを終了する", "例外を投げる"], "a": 0, "exp": "continue は現在の周回の残りを飛ばす。"}, {"cat": "C#基礎", "q": "`bool ok = (x >= 10 && x <= 20);` が表す条件は？", "choices": ["xが10以上20以下", "xが10未満または20超", "xが10または20だけ", "xが必ず20以上"], "a": 0, "exp": "&& で両条件を満たす範囲判定になる。"}, {"cat": "C#基礎", "q": "`string.Join(\" \", array)` の主な用途は？", "choices": ["要素を空白区切りで1つの文字列にする", "文字列を空白で分割する", "配列をソートする", "重複を削除する"], "a": 0, "exp": "Join は複数要素を区切り文字で連結する。AtCoderの出力で便利。"}, {"cat": "C#基礎", "q": "`Array.Reverse(a);` の効果は？", "choices": ["配列 a の順序を反転する", "配列を昇順にする", "配列を削除する", "配列を複製する"], "a": 0, "exp": "Array.Reverse は要素順をその場で反転する。"}, {"cat": "C#基礎", "q": "`return;` を void メソッド内で使うと？", "choices": ["そのメソッドを終了する", "必ず0を返す", "ループだけを抜ける", "コンパイルエラーになる"], "a": 0, "exp": "void メソッドでは値なし return でメソッド終了ができる。"}, {"cat": "入力・型", "q": "1行 `10 20 30` を int 配列として読む典型形は？", "choices": ["Console.ReadLine().Split().Select(int.Parse).ToArray()", "Console.Read().Select(int.Parse).ToArray()", "Console.ReadLine().ParseIntArray()", "int.Parse(Console.ReadLine())"], "a": 0, "exp": "空白区切り入力の典型は ReadLine→Split→Select(int.Parse)→ToArray。"}, {"cat": "入力・型", "q": "最大値が `10^12` の整数を安全に保持する型は？", "choices": ["long", "int", "short", "byte"], "a": 0, "exp": "int は約21億まで。10^12 には long が必要。"}, {"cat": "入力・型", "q": "`int a = 1_000_000_000; int b = 3; long x = a * b;` の問題は？", "choices": ["右辺がintで先に計算され、オーバーフローし得る", "longにはintを代入できない", "3を掛けると必ずdoubleになる", "問題はない"], "a": 0, "exp": "計算前に `(long)a * b` のように long へ昇格させる必要がある。"}, {"cat": "入力・型", "q": "`1 / 3` を double の約0.333にしたい。正しい式は？", "choices": ["1.0 / 3", "1 / 3", "(double)(1 / 3)", "Math.Floor(1.0 / 3)"], "a": 0, "exp": "1.0 を含めれば浮動小数点除算になる。"}, {"cat": "入力・型", "q": "`long x = 5;` は？", "choices": ["有効", "常にコンパイルエラー", "明示キャストが必須", "xはdoubleになる"], "a": 0, "exp": "int定数5は long へ暗黙変換できる。"}, {"cat": "入力・型", "q": "`int x = (int)3.9;` の x は？", "choices": ["3", "4", "3.9", "コンパイルエラー"], "a": 0, "exp": "double から int への明示変換では小数部が切り捨てられる。"}, {"cat": "入力・型", "q": "`Console.ReadLine()` の戻り値の型は基本的に？", "choices": ["string", "int", "char[]", "objectだけ"], "a": 0, "exp": "標準入力1行は文字列として受け取る。"}, {"cat": "入力・型", "q": "1行に整数1個だけなら典型的な読み方は？", "choices": ["int.Parse(Console.ReadLine())", "Console.ReadInt()", "(int)Console.ReadLine()", "Console.Read()"], "a": 0, "exp": "ReadLine で文字列を読み int.Parse で整数化する。"}, {"cat": "入力・型", "q": "`Split()` を使う主目的は？", "choices": ["文字列を区切りごとに分割する", "数値を丸める", "配列を結合する", "ソートする"], "a": 0, "exp": "競プロでは空白区切り入力の分解に頻出。"}, {"cat": "入力・型", "q": "負数も含む整数を扱うのに `uint` より `int` が自然な理由は？", "choices": ["intは負数を表せる", "uintの方が常に遅い", "uintは配列に入れられない", "uintはC#に存在しない"], "a": 0, "exp": "uint は符号なし整数なので負数を表せない。"}, {"cat": "入力・型", "q": "`double` を使うべき典型ケースは？", "choices": ["小数を含む計算", "巨大整数だけを厳密に扱う", "文字列だけ扱う", "真偽値だけ扱う"], "a": 0, "exp": "小数計算には double が一般的。整数の厳密値なら整数型を使う。"}, {"cat": "入力・型", "q": "整数除算 `7 / 3` の結果は？", "choices": ["2", "2.333...", "3", "1"], "a": 0, "exp": "int同士なので結果は2。"}, {"cat": "入力・型", "q": "整数の余り `7 % 3` は？", "choices": ["1", "2", "3", "0"], "a": 0, "exp": "7 = 3×2 + 1。"}, {"cat": "入力・型", "q": "`long` の配列を作る正しい宣言は？", "choices": ["long[] a = new long[N];", "int[] a = new long[N];", "long a = new long[N];", "array<long> a = N;"], "a": 0, "exp": "C# の配列型は `型[]`。"}, {"cat": "入力・型", "q": "文字列 `\"123\"` を long に変換するのは？", "choices": ["long.Parse(\"123\")", "int.Long(\"123\")", "Convert.StringToLong(\"123\")", "\"123\".ToLongOnly()"], "a": 0, "exp": "long.Parse で文字列を long に変換できる。"}, {"cat": "コレクション", "q": "重複を除きながら要素を保持し、存在確認を高速にしたい。最適候補は？", "choices": ["HashSet<int>", "List<int>", "Queue<int>", "Stack<int>"], "a": 0, "exp": "HashSet は集合。重複を許さず平均O(1)で検索できる。"}, {"cat": "コレクション", "q": "FIFO、先に入れたものから取り出す構造は？", "choices": ["Queue<T>", "Stack<T>", "HashSet<T>", "Dictionary<K,V>"], "a": 0, "exp": "Queue は First-In First-Out。BFSで使う。"}, {"cat": "コレクション", "q": "LIFO、最後に入れたものから取り出す構造は？", "choices": ["Stack<T>", "Queue<T>", "List<T>だけ", "Dictionary<K,V>"], "a": 0, "exp": "Stack は Last-In First-Out。"}, {"cat": "コレクション", "q": "キーと値を対応づけて保持したい。最適候補は？", "choices": ["Dictionary<TKey,TValue>", "Queue<T>", "Stack<T>", "HashSet<T>"], "a": 0, "exp": "Dictionary はキー→値の対応を保持する。"}, {"cat": "コレクション", "q": "`Queue<int> q` に 5 を追加するメソッドは？", "choices": ["q.Enqueue(5)", "q.Push(5)", "q.AddFirst(5)", "q.InsertTop(5)"], "a": 0, "exp": "Queue への追加は Enqueue。"}, {"cat": "コレクション", "q": "`Queue<int> q` から先頭要素を取り出して削除するのは？", "choices": ["q.Dequeue()", "q.Pop()", "q.RemoveLast()", "q.Take()"], "a": 0, "exp": "Queue の取り出しは Dequeue。"}, {"cat": "コレクション", "q": "`Stack<int> st` に要素を積むメソッドは？", "choices": ["st.Push(5)", "st.Enqueue(5)", "st.AddLast(5)", "st.Put(5)"], "a": 0, "exp": "Stack への追加は Push。"}, {"cat": "コレクション", "q": "`Stack<int> st` の最上部を取り出して削除するのは？", "choices": ["st.Pop()", "st.Dequeue()", "st.Pull()", "st.RemoveFirst()"], "a": 0, "exp": "Stack の取り出しは Pop。"}, {"cat": "コレクション", "q": "`HashSet<int> set` に x を追加するのは？", "choices": ["set.Add(x)", "set.Push(x)", "set.Enqueue(x)", "set.InsertAtEnd(x)"], "a": 0, "exp": "HashSet への追加は Add。"}, {"cat": "コレクション", "q": "`HashSet<int> set` に x があるか確認するのは？", "choices": ["set.Contains(x)", "set.ContainsKey(x)", "set.FindKey(x)", "set.ExistsKey(x)"], "a": 0, "exp": "HashSet は Contains。Dictionaryのキーなら ContainsKey。"}, {"cat": "コレクション", "q": "`Dictionary<int,int> dict` でキーkの値を1増やしたいが、キーが未登録かもしれない。安全な発想は？", "choices": ["存在確認して0初期化してから加算", "必ず dict[k]++ だけでよい", "Queueに変換する", "配列にしかできない"], "a": 0, "exp": "未登録キーへ dict[k]++ は例外。ContainsKey や TryGetValue で扱う。"}, {"cat": "コレクション", "q": "要素の順番を保持しつつ末尾追加を頻繁にするなら自然なのは？", "choices": ["List<T>", "HashSet<T>", "Dictionary<K,V>", "bool"], "a": 0, "exp": "List<T> は可変長配列として順序を保持する。"}, {"cat": "コレクション", "q": "`List<int> list` に末尾へ要素 x を追加するのは？", "choices": ["list.Add(x)", "list.Push(x)", "list.Enqueue(x)", "list.AppendInPlace(x)"], "a": 0, "exp": "List<T>.Add で末尾追加。"}, {"cat": "コレクション", "q": "`Dictionary` のキーは同じものを複数登録できる？", "choices": ["できない", "無制限にできる", "値が違えばできる", "intキーだけできる"], "a": 0, "exp": "Dictionary のキーは一意。"}, {"cat": "コレクション", "q": "重複を残したまま全要素を順番に保持したい。自然なのは？", "choices": ["List<T>", "HashSet<T>", "Dictionary<K,V>", "bool[]だけ"], "a": 0, "exp": "List は重複を許し、挿入順を保持する。"}, {"cat": "計算量", "q": "`N = 200,000` で O(N²) の全ペア探索は？", "choices": ["ほぼ確実に重すぎる", "通常余裕", "O(N log N)より速い", "常に1秒以内"], "a": 0, "exp": "20万²は約400億回。典型制限では現実的でない。"}, {"cat": "計算量", "q": "`N = 200,000` のソート O(N log N) は一般に？", "choices": ["十分現実的", "必ずTLE", "O(N²)より遅い", "O(1)と同じ"], "a": 0, "exp": "20万程度の O(N log N) は競プロで典型的な現実解。"}, {"cat": "計算量", "q": "`N <= 20` で部分集合を全探索したい。候補は？", "choices": ["bit全探索 O(2^N)", "順列全探索 O(N!)だけ", "Warshall-Floyd", "Union-Findだけ"], "a": 0, "exp": "2^20 は約100万。bit全探索が典型候補。"}, {"cat": "計算量", "q": "`N <= 8` で順列を全て試すのは？", "choices": ["現実的になりやすい", "必ず不可能", "O(N)より速い", "2^Nより必ず少ないとは限らない"], "a": 0, "exp": "8! = 40320 なので十分試せることが多い。"}, {"cat": "計算量", "q": "配列を1回走査する計算量は？", "choices": ["O(N)", "O(log N)", "O(N²)", "O(1)"], "a": 0, "exp": "N要素を1回ずつ見るので O(N)。"}, {"cat": "計算量", "q": "二分探索の計算量は？", "choices": ["O(log N)", "O(N)", "O(N²)", "O(2^N)"], "a": 0, "exp": "探索範囲を毎回ほぼ半分にする。"}, {"cat": "計算量", "q": "HashSet の存在確認で通常期待する計算量は？", "choices": ["平均O(1)", "常にO(N)", "O(N²)", "O(2^N)"], "a": 0, "exp": "ハッシュベースなので平均O(1)が期待される。"}, {"cat": "計算量", "q": "ソート済み配列に対し N回二分探索すると全体は？", "choices": ["O(N log N)", "O(log N)", "O(N²)", "O(1)"], "a": 0, "exp": "O(log N) を N 回行うため O(N log N)。"}, {"cat": "計算量", "q": "二重ループで各 i に対し全 j を回す典型計算量は？", "choices": ["O(N²)", "O(N)", "O(log N)", "O(1)"], "a": 0, "exp": "N×N 回の処理になる。"}, {"cat": "計算量", "q": "三重ループで N が400程度のとき、O(N³) は？", "choices": ["かなり重く、制限時間を強く意識すべき", "常に余裕", "O(N)と同じ", "必ずメモリ不足だけ起きる"], "a": 0, "exp": "400³は6400万規模。言語や処理内容次第で重くなる。"}, {"cat": "計算量", "q": "累積和を前計算 O(N) した後、区間和1回の計算量は？", "choices": ["O(1)", "O(N)", "O(log N)", "O(N²)"], "a": 0, "exp": "prefix[r]-prefix[l] で定数時間。"}, {"cat": "計算量", "q": "BFS/DFS の典型計算量（隣接リスト）は？", "choices": ["O(V+E)", "O(VE)", "O(V²E)", "O(log V)"], "a": 0, "exp": "各頂点と各辺を高々定数回処理する。"}, {"cat": "計算量", "q": "Dijkstra を優先度付きキューで実装する典型計算量は？", "choices": ["おおむね O((V+E) log V)", "O(1)", "O(2^V)", "O(V!)"], "a": 0, "exp": "ヒープ操作に log V がかかる。"}, {"cat": "計算量", "q": "N=1000 で O(N²) は約何回？", "choices": ["100万回", "1000回", "10億回", "1兆回"], "a": 0, "exp": "1000×1000 = 1,000,000。"}, {"cat": "計算量", "q": "制約を見る主目的は？", "choices": ["通る計算量・型・アルゴリズムを逆算するため", "問題文を短くするため", "出力形式を変えるため", "変数名を決めるため"], "a": 0, "exp": "競プロでは制約が解法選択の最大のヒントになる。"}, {"cat": "典型アルゴリズム", "q": "区間和を何度も求めたい。まず考える典型は？", "choices": ["累積和", "DFS", "Union-Find", "順列全探索"], "a": 0, "exp": "前計算しておけば区間和をO(1)で求められる。"}, {"cat": "典型アルゴリズム", "q": "重みが全て同じグラフの最短距離は？", "choices": ["BFS", "DFSだけ", "Union-Find", "累積和"], "a": 0, "exp": "無重みまたは等重みならBFSが最短路の典型。"}, {"cat": "典型アルゴリズム", "q": "辺コストが0か1のみの最短路に相性がよいのは？", "choices": ["0-1 BFS", "単純DFS", "累積和", "順列全探索"], "a": 0, "exp": "dequeで0コストは前、1コストは後ろへ入れる。"}, {"cat": "典型アルゴリズム", "q": "負辺がなく、辺重みがバラバラの単一始点最短路は？", "choices": ["Dijkstra", "単純BFS", "Union-Find", "二分探索"], "a": 0, "exp": "非負重みならDijkstraが典型。"}, {"cat": "典型アルゴリズム", "q": "全頂点対最短路で N が小さめなら候補は？", "choices": ["Warshall-Floyd", "HashSet", "尺取り法", "bit全探索だけ"], "a": 0, "exp": "Warshall-Floyd は O(N³) で全点対最短路を求める。"}, {"cat": "典型アルゴリズム", "q": "結合しながら「同じ連結成分か」を判定したい。典型は？", "choices": ["Union-Find", "累積和", "BFSを毎回最初から", "二分探索"], "a": 0, "exp": "Union-Find は集合の併合と同一集合判定に強い。"}, {"cat": "典型アルゴリズム", "q": "ソート済み配列で x 以上となる最初の位置を探す典型は？", "choices": ["二分探索", "DFS", "Union-Find", "累積和"], "a": 0, "exp": "単調な境界を探すなら二分探索。"}, {"cat": "典型アルゴリズム", "q": "単調な条件 `ok(x)` の境界値を探す発想は？", "choices": ["二分探索", "全順列", "DFSだけ", "Queueだけ"], "a": 0, "exp": "答えに単調性があれば「答えで二分探索」が使える。"}, {"cat": "典型アルゴリズム", "q": "ソート済み配列で左右ポインタを動かして区間条件を満たす典型は？", "choices": ["尺取り法 / two pointers", "Union-Find", "Warshall-Floyd", "bit DP"], "a": 0, "exp": "単調に左右端を進められるならO(N)へ落とせることがある。"}, {"cat": "典型アルゴリズム", "q": "同じ部分問題を何度も再計算している。まず考えるのは？", "choices": ["DP / メモ化", "毎回再計算", "乱数", "文字列連結"], "a": 0, "exp": "状態を保存して再利用すれば重複計算を避けられる。"}, {"cat": "典型アルゴリズム", "q": "H×Wグリッドの到達可能性を調べる基本は？", "choices": ["BFSまたはDFS", "二分探索だけ", "累積和だけ", "ソートだけ"], "a": 0, "exp": "マスを頂点、上下左右を辺と見ればグラフ探索になる。"}, {"cat": "典型アルゴリズム", "q": "有向非巡回グラフ(DAG)の依存順を求めたい。典型は？", "choices": ["トポロジカルソート", "Union-Findだけ", "累積和", "二分探索"], "a": 0, "exp": "DAGでは依存関係を壊さない順序をトポロジカルソートで得られる。"}, {"cat": "典型アルゴリズム", "q": "グラフに閉路があるかDFSで調べる際に重要なのは？", "choices": ["訪問状態を管理する", "必ずソートする", "全頂点をlongにする", "累積和を作る"], "a": 0, "exp": "未訪問・探索中・探索済み等の状態管理で閉路判定できる。"}, {"cat": "典型アルゴリズム", "q": "最小全域木を求める代表的アルゴリズムは？", "choices": ["Kruskal法", "累積和", "二分探索", "BFSだけ"], "a": 0, "exp": "Kruskal法は辺を重み順に見てUnion-Findで閉路を避ける。"}, {"cat": "典型アルゴリズム", "q": "辺を重み順に処理し、Union-Findで連結する手法は？", "choices": ["Kruskal法", "Dijkstra法", "Floyd法", "Kadane法"], "a": 0, "exp": "最小全域木の代表解法がKruskal法。"}, {"cat": "典型アルゴリズム", "q": "1次元配列の最大部分配列和をO(N)で求める代表発想は？", "choices": ["Kadane法", "Warshall-Floyd", "Union-Find", "bit全探索"], "a": 0, "exp": "各位置で「ここで終わる最大和」を更新するDPとして考えられる。"}, {"cat": "典型アルゴリズム", "q": "N個から一部を選ぶ/選ばないを全列挙する典型表現は？", "choices": ["bit全探索", "BFS", "Union-Find", "トポロジカルソート"], "a": 0, "exp": "各要素をbitの0/1に対応させる。"}, {"cat": "典型アルゴリズム", "q": "全順列を試すべきサインとして強いのは？", "choices": ["Nがかなり小さい", "Nが20万", "辺重みが0/1", "配列がソート済み"], "a": 0, "exp": "N! は爆発的に増えるためNが小さい時だけ現実的。"}, {"cat": "典型アルゴリズム", "q": "「最短手数」「最少回数」を無重み状態遷移で求めたい。第一候補は？", "choices": ["BFS", "DFS", "ソート", "Union-Find"], "a": 0, "exp": "1手ごとのコストが同じならBFSで最短手数を求めやすい。"}, {"cat": "典型アルゴリズム", "q": "二次元累積和が向いているのは？", "choices": ["長方形領域の和を何度も求める", "最短路", "連結成分の結合", "文字列の辞書順ソートだけ"], "a": 0, "exp": "2D prefix sum で長方形和をO(1)にできる。"}, {"cat": "典型アルゴリズム", "q": "「値x以下の要素数」をソート済み配列で何度も求めるなら？", "choices": ["二分探索", "毎回全走査", "DFS", "Union-Find"], "a": 0, "exp": "upper_bound相当の境界を二分探索すればよい。"}, {"cat": "典型アルゴリズム", "q": "括弧列が正しいか `(` と `)` を左から判定する基本発想は？", "choices": ["カウンタまたはStack", "Union-Find", "Dijkstra", "累積和しか使えない"], "a": 0, "exp": "開き括弧数を管理し、途中で負にならず最後0なら正しい。"}, {"cat": "典型アルゴリズム", "q": "迷路で最短距離を求める際、同じマスを何度も再訪しないために使うのは？", "choices": ["visited または dist 配列", "Sortだけ", "Dictionaryのキー順", "再帰回数を増やす"], "a": 0, "exp": "訪問済み管理がないと無限ループや重複探索の原因になる。"}, {"cat": "典型アルゴリズム", "q": "木構造で親から子へ全頂点を1回ずつ巡回する基本は？", "choices": ["DFSまたはBFS", "二分探索", "累積和だけ", "順列全探索"], "a": 0, "exp": "木もグラフなのでDFS/BFSで全頂点を走査できる。"}, {"cat": "典型アルゴリズム", "q": "グリッド上で「島の数」を数える基本は？", "choices": ["未訪問の陸からDFS/BFSして連結成分数を数える", "全セルをソートする", "二分探索する", "Warshall-Floydだけ"], "a": 0, "exp": "連結成分の個数を数える典型問題。"}, {"cat": "バグ・境界", "q": "長さNの配列を0-indexで全走査する正しい条件は？", "choices": ["i < N", "i <= N", "i < N - 1", "i <= N + 1"], "a": 0, "exp": "有効添字は0〜N-1。"}, {"cat": "バグ・境界", "q": "半開区間 `[l, r)` が含むのは？", "choices": ["lを含みrを含まない", "lもrも含む", "lを含まずrを含む", "どちらも含まない"], "a": 0, "exp": "半開区間は l <= i < r。長さは r-l。"}, {"cat": "バグ・境界", "q": "最小値を求める変数 `ans` の初期値として自然なのは？", "choices": ["十分大きい値", "0固定", "十分小さい値", "必ず-1"], "a": 0, "exp": "最小値更新 `ans = Min(ans, x)` なら初期値は上界より大きい値が自然。"}, {"cat": "バグ・境界", "q": "最大値を求める変数 `ans` の初期値として自然なのは？", "choices": ["十分小さい値", "十分大きい値", "必ず0", "必ず1"], "a": 0, "exp": "最大値更新なら下界より小さい初期値が安全。負数があり得るなら0固定は危険。"}, {"cat": "バグ・境界", "q": "BFSで距離配列を -1 初期化する典型的な意味は？", "choices": ["未訪問を表す", "距離が必ず-1だから", "配列を降順にするため", "Queueを空にするため"], "a": 0, "exp": "到達済みの距離0以上と区別しやすい。"}, {"cat": "バグ・境界", "q": "1-index入力の頂点番号を0-index配列で扱う典型変換は？", "choices": ["入力値から1を引く", "1を足す", "2倍する", "何もしないのが必須"], "a": 0, "exp": "頂点1→添字0へ変換するため -1。"}, {"cat": "バグ・境界", "q": "`a[i+1]` を参照するループで `i < N` とすると危険な理由は？", "choices": ["i=N-1でa[N]を参照する", "i=0でa[-1]になる", "必ずオーバーフローする", "文字列になる"], "a": 0, "exp": "次要素を見るなら通常 i+1 < N、つまり i < N-1 が必要。"}, {"cat": "バグ・境界", "q": "ソートしてから二分探索する理由は？", "choices": ["境界の単調性を作るため", "メモリを0にするため", "intをlongに変えるため", "Queueを使うため"], "a": 0, "exp": "二分探索は探索対象の順序・単調性が前提。"}, {"cat": "バグ・境界", "q": "再帰DFSで深さが非常に大きいと起こり得る問題は？", "choices": ["スタックオーバーフロー", "必ず整数オーバーフロー", "必ずメモリリーク", "自動でBFSになる"], "a": 0, "exp": "再帰が深すぎると呼び出しスタックを使い切る可能性がある。"}, {"cat": "バグ・境界", "q": "答えが `long` でも、途中計算を `int` で行うと危険なのはなぜ？", "choices": ["代入前の途中式でオーバーフローし得る", "longはintより遅いから", "intは加算できないから", "C#ではlongに代入できないから"], "a": 0, "exp": "型は結果変数だけでなく途中式にも効く。必要なら早めにlongへ昇格する。"}];
+const LIMIT_MS = 8000;
+
+const $ = id => document.getElementById(id);
+let order = [];
+let index = 0;
+let current = null;
+let deadline = 0;
+let raf = null;
+let locked = false;
+let sessionStart = 0;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadStats() {
+  $("best").textContent = localStorage.getItem("ac_cs_best") || "0";
+  $("attempts").textContent = localStorage.getItem("ac_cs_attempts") || "0";
+  $("clears").textContent = localStorage.getItem("ac_cs_clears") || "0";
+}
+function setStat(key, value) {
+  localStorage.setItem(key, String(value));
+  loadStats();
+}
+
+function beginRun() {
+  cancelAnimationFrame(raf);
+  locked = false;
+  order = shuffle([...BANK.keys()]);
+  index = 0;
+  sessionStart = performance.now();
+  $("start").style.display = "none";
+  $("quiz").style.display = "block";
+  $("clearOverlay").classList.remove("show");
+  $("failOverlay").classList.remove("show");
+  const attempts = Number(localStorage.getItem("ac_cs_attempts") || 0) + 1;
+  setStat("ac_cs_attempts", attempts);
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  const q = BANK[order[index]];
+  const mapped = q.choices.map((text, i) => ({ text, correct: i === q.a }));
+  shuffle(mapped);
+  current = {...q, mapped};
+  $("cat").textContent = q.cat;
+  $("prog").textContent = `${index + 1} / 100`;
+  $("streak").textContent = `STREAK ${index}`;
+  $("question").innerHTML = q.q.replace(/`([^`]+)`/g, "<code>$1</code>");
+  $("choices").innerHTML = "";
+  const letters = ["A","B","C","D"];
+  mapped.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="letter">${letters[i]}</span><span class="label"></span>`;
+    b.querySelector(".label").textContent = opt.text;
+    b.addEventListener("click", () => answer(opt));
+    $("choices").appendChild(b);
+  });
+  deadline = performance.now() + LIMIT_MS;
+  tick();
+}
+
+function tick() {
+  cancelAnimationFrame(raf);
+  const remain = deadline - performance.now();
+  const clamped = Math.max(0, remain);
+  $("timerbar").style.width = `${(clamped / LIMIT_MS) * 100}%`;
+  $("timeText").textContent = `${(clamped / 1000).toFixed(1)}s`;
+  if (remain <= 0 && !locked) {
+    fail("TIME OUT");
+    return;
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function answer(opt) {
+  if (locked) return;
+  if (opt.correct) {
+    locked = true;
+    cancelAnimationFrame(raf);
+    index++;
+    const best = Math.max(Number(localStorage.getItem("ac_cs_best") || 0), index);
+    setStat("ac_cs_best", best);
+    if (index >= 100) {
+      clearRun();
+    } else {
+      showQuestion();
+    }
+  } else {
+    fail("WRONG ANSWER");
+  }
+}
+
+function fail(reason) {
+  if (locked) return;
+  locked = true;
+  cancelAnimationFrame(raf);
+  $("failTitle").textContent = reason;
+  $("failReason").textContent = `${index + 1}問目で終了。連続正解 ${index}。`;
+  const correct = current.mapped.find(x => x.correct);
+  $("correctText").textContent = correct.text;
+  $("explain").textContent = current.exp;
+  $("failOverlay").classList.add("show");
+  setTimeout(() => {
+    $("failOverlay").classList.remove("show");
+    beginRun();
+  }, 2500);
+}
+
+function clearRun() {
+  locked = true;
+  cancelAnimationFrame(raf);
+  const total = performance.now() - sessionStart;
+  const sec = total / 1000;
+  $("finalTime").textContent = `${sec.toFixed(1)}s`;
+  $("finalAvg").textContent = `${(sec/100).toFixed(2)}s`;
+  const clears = Number(localStorage.getItem("ac_cs_clears") || 0) + 1;
+  setStat("ac_cs_clears", clears);
+  setStat("ac_cs_best", 100);
+  $("clearOverlay").classList.add("show");
+}
+
+$("startBtn").addEventListener("click", beginRun);
+$("againBtn").addEventListener("click", beginRun);
+$("homeBtn").addEventListener("click", () => {
+  $("clearOverlay").classList.remove("show");
+  $("quiz").style.display = "none";
+  $("start").style.display = "block";
+  loadStats();
+});
+$("resetBtn").addEventListener("click", () => {
+  localStorage.removeItem("ac_cs_best");
+  localStorage.removeItem("ac_cs_attempts");
+  localStorage.removeItem("ac_cs_clears");
+  loadStats();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || locked || $("quiz").style.display === "none") return;
+  if (performance.now() >= deadline) fail("TIME OUT");
+});
+loadStats();
+</script>
+</body>
+</html>
